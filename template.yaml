@@ -1,0 +1,45 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: SentinelGuard stateless inference endpoint (API Gateway HTTP API + Lambda)
+Globals:
+  Function:
+    Timeout: 20
+    MemorySize: 2048
+    Architectures: [x86_64]
+Resources:
+  SentinelGuardInference:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      Environment:
+        Variables:
+          AWS_REGION: !Ref AWS::Region
+          MODEL_S3_BUCKET: !Ref ModelBucketName
+          MODEL_S3_KEY: models/fraud_model.joblib
+          SENTINELGUARD_LAMBDA_API_KEY: !Ref InferenceApiKey
+      Policies:
+        - S3ReadPolicy:
+            BucketName: !Ref ModelBucketName
+      Events:
+        Score:
+          Type: HttpApi
+          Properties:
+            Path: /score
+            Method: POST
+    Metadata:
+      Dockerfile: Dockerfile.lambda
+      DockerContext: .
+      DockerTag: sentinelguard-inference
+Parameters:
+  ModelBucketName:
+    Type: String
+    Description: Existing S3 bucket containing models/fraud_model.joblib
+  InferenceApiKey:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+    Description: Generate a unique random API key for the Lambda inference endpoint
+Outputs:
+  InferenceApi:
+    Description: API Gateway endpoint
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com/score"

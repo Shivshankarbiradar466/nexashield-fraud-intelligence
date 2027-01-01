@@ -1,0 +1,12 @@
+-r requirements.txt
+# Autoencoder + Graph Neural Network
+torch>=2.6,<3
+torch-geometric>=2.6,<3
+# Data drift reports
+evidently>=0.7,<0.8
+# Online learning
+river>=0.22,<0.23
+# Federated learning coordinator/clients
+flwr>=1.18,<2
+# AWS Bedrock / S3 integration
+boto3>=1.37,<2

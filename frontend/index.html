@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SentinelGuard - Real-Time Banking Fraud Intelligence</title>
+  <link rel="icon" type="image/png" href="assets/shield-logo.png">
+
+  <!-- Google Fonts Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Chart.js for data visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Application Stylesheet with cache-busting -->
+  <link rel="stylesheet" href="css/style.css?v=7">
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. LOGIN / AUTHENTICATION VIEW (EXACT MATCH TO REFERENCE DESIGN)
+       ======================================================================== -->
+  <div id="login-screen" class="view-screen active">
+    <!-- 1672 x 941 Precision Responsive Stage (prevents distortion & misalignment) -->
+    <div class="login-stage-container">
+      <!-- Ambient halo seamlessly covering the cutout behind the glowing card -->
+      <div class="login-card-halo" aria-hidden="true"></div>
+
+      <!-- Mobile-only brand header (hidden on desktop where background carries branding) -->
+      <div class="mobile-brand-header">
+        <img src="assets/shield-logo.png" alt="SentinelGuard Logo" class="mobile-brand-logo">
+        <div>
+          <h1 class="mobile-brand-title">Sentinel<span>Guard</span></h1>
+          <p class="mobile-brand-sub">Real-Time Banking Fraud Intelligence</p>
+        </div>
+      </div>
+
+      <!-- The Single Interactive Glowing Login Card on the Right -->
+      <div class="login-card-box">
+        <!-- Top Avatar Circle with Filled User Silhouette -->
+        <div class="card-avatar-wrap">
+          <div class="card-avatar-circle" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="24" r="11" fill="#18a4ff"/>
+              <path d="M12 52c1.8-10.5 10.1-16.5 20-16.5s18.2 6 20 16.5" fill="#18a4ff"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Header -->
+        <div class="card-header-text">
+          <h2>Welcome Back!</h2>
+          <p>Sign in to your SentinelGuard account</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="form-login-inner" class="login-form-stack" autocomplete="on">
+          <!-- Email Address Input -->
+          <div class="login-input-group">
+            <div class="login-input-wrapper">
+              <span class="login-input-icon-wrap" aria-hidden="true">
+                <svg class="login-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </span>
+              <input type="email" id="login-email" class="login-input" placeholder="Email Address" autocomplete="email" required>
+            </div>
+          </div>
+
+          <!-- Password Input -->
+          <div class="login-input-group">
+            <div class="login-input-wrapper">
+              <span class="login-input-icon-wrap" aria-hidden="true">
+                <svg class="login-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </span>
+              <input type="password" id="login-password" class="login-input login-input-password" placeholder="Password" autocomplete="current-password" required>
+              <button type="button" id="toggle-password-visibility" class="login-eye-btn" title="Show password" aria-label="Show password">
+                <!-- Default: Eye-Off (slashed eye) matching reference image -->
+                <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                  <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                  <line x1="2" y1="2" x2="22" y2="22"/>
+                </svg>
+                <svg class="icon-eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remember Me (left) & Forgot Password? (right) -->
+          <div class="login-options-row">
+            <label class="remember-checkbox-label">
+              <input type="checkbox" id="remember-me" checked>
+              <span class="custom-checkbox" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+              <span>Remember Me</span>
+            </label>
+            <a href="javascript:void(0)" id="link-forgot-pass" class="forgot-inline-link">Forgot Password?</a>
+          </div>
+
+          <!-- Main Login Button with White Filled Shield + Checkmark -->
+          <button type="submit" id="btn-login-submit" class="btn-main-login">
+            <svg class="btn-login-shield" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L4 5.5v5.6c0 5.1 3.4 9.7 8 10.9 4.6-1.2 8-5.8 8-10.9V5.5L12 2z" fill="#ffffff"/>
+              <path d="M8.7 12.1l2.2 2.2 4.6-4.7" stroke="#0880ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Login</span>
+          </button>
+        </form>
+
+        <!-- Divider OR -->
+        <div class="login-divider-or">
+          <span>OR</span>
+        </div>
+
+        <!-- Continue with Google Button -->
+        <button type="button" id="btn-google-auth" class="btn-google-login">
+          <svg viewBox="0 0 24 24" class="google-icon-svg" aria-hidden="true">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <!-- Bottom Footer: Create New Account & Contact Administrator -->
+        <div class="login-footer-actions">
+          <div class="footer-links-row">
+            <span class="footer-prompt-text">Don't have an account?</span>
+            <a href="javascript:void(0)" id="link-create-account" class="cyan-action-link">Create New Account</a>
+          </div>
+          <a href="javascript:void(0)" id="link-contact-admin" class="footer-secondary-link">Contact Administrator</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         MODAL: FORGOT PASSWORD (OPTIONAL OTP CODE AND/OR RESET LINK)
+         ====================================================================== -->
+    <div id="modal-forgot-password" class="auth-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="forgot-modal-title">
+      <div class="auth-modal-box auth-modal-wide">
+        <button type="button" class="modal-close-x" onclick="closeAuthModals()" aria-label="Close modal">&times;</button>
+
+        <!-- Step 1: Request Reset (Choose OTP, Link, or Both) -->
+        <div id="forgot-step-request" class="forgot-step active">
+          <div class="modal-icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h3 id="forgot-modal-title">Reset Password</h3>
+          <p>Enter your registered email and choose how you'd like to reset your password (both options are available and optional).</p>
+
+          <form id="form-modal-forgot">
+            <label class="modal-field-label" for="modal-forgot-email">Registered Email Address</label>
+            <input type="email" id="modal-forgot-email" class="modal-input" placeholder="you@bank.com" required>
+
+            <label class="modal-field-label">Recovery Method (Optional Choice)</label>
+            <div class="reset-method-grid" role="radiogroup" aria-label="Password reset method">
+              <label class="reset-method-card active" data-method="both">
+                <input type="radio" name="reset_method" value="both" checked>
+                <span class="method-title">Both (OTP + Link)</span>
+                <span class="method-desc">Receive both options</span>
+              </label>
+              <label class="reset-method-card" data-method="otp">
+                <input type="radio" name="reset_method" value="otp">
+                <span class="method-title">6-Digit OTP</span>
+                <span class="method-desc">Fast code reset</span>
+              </label>
+              <label class="reset-method-card" data-method="link">
+                <input type="radio" name="reset_method" value="link">
+                <span class="method-title">Reset Link</span>
+                <span class="method-desc">One-time email link</span>
+              </label>
+            </div>
+
+            <div class="modal-actions modal-actions-split">
+              <button type="button" id="btn-have-otp" class="modal-inline-link">Already have an OTP?</button>
+              <div class="modal-btn-group">
+                <button type="button" class="btn-modal-cancel" onclick="closeAuthModals()">Cancel</button>
+                <button type="submit" id="btn-forgot-submit" class="btn-modal-submit">Send OTP &amp; Link</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 2: Enter 6-Digit OTP + New Password -->
+        <div id="forgot-step-otp" class="forgot-step">
+          <div class="modal-icon-badge modal-icon-cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <h3>Verify OTP &amp; Set New Password</h3>
+          <p id="forgot-otp-subtitle">Enter the 6-digit code sent to your email along with your new password. If SMTP is unconfigured in local dev, check the server console.</p>
+
+          <form id="form-modal-reset-otp">
+            <label class="modal-field-label" for="modal-otp-email">Email Address</label>
+            <input type="email" id="modal-otp-email" class="modal-input" placeholder="you@bank.com" required>
+
+            <label class="modal-field-label">6-Digit OTP Code</label>
+            <div class="otp-boxes-row" id="otp-boxes">
+              <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="OTP digit 1" autocomplete="one-time-code">
+              <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="OTP digit 2">
+              <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="OTP digit 3">
+              <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="OTP digit 4">
+              <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="OTP digit 5">
+              <input type="text" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="OTP digit 6">
+            </div>
+
+            <label class="modal-field-label" for="modal-otp-new-password">New Password</label>
+            <input type="password" id="modal-otp-new-password" class="modal-input" placeholder="Minimum 10 characters" minlength="10" required>
+
+            <label class="modal-field-label" for="modal-otp-confirm-password">Confirm New Password</label>
+            <input type="password" id="modal-otp-confirm-password" class="modal-input" placeholder="Confirm new password" minlength="10" required>
+
+            <div class="otp-meta-row">
+              <button type="button" id="btn-resend-otp" class="modal-inline-link">Resend OTP</button>
+              <button type="button" id="btn-back-to-methods" class="modal-inline-link">Use reset link instead</button>
+            </div>
+
+            <div class="modal-actions">
+              <button type="button" class="btn-modal-cancel" onclick="closeAuthModals()">Cancel</button>
+              <button type="submit" id="btn-otp-submit" class="btn-modal-submit">Verify &amp; Reset Password</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 3: Reset Link Sent Confirmation -->
+        <div id="forgot-step-link-sent" class="forgot-step">
+          <div class="modal-icon-badge modal-icon-success">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h3>Reset Instructions Sent</h3>
+          <p id="forgot-link-message">If the address is registered, we have sent password reset instructions. In local development without SMTP, check the FastAPI server terminal.</p>
+          <div class="modal-actions modal-actions-split">
+            <button type="button" id="btn-switch-to-otp" class="modal-inline-link">Enter OTP code instead</button>
+            <div class="modal-btn-group">
+              <button type="button" id="btn-link-back" class="btn-modal-cancel">Back</button>
+              <button type="button" class="btn-modal-submit" onclick="closeAuthModals()">Done</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: RESET PASSWORD VIA EMAIL LINK (?reset_token=...) -->
+    <div id="modal-reset-password" class="auth-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="reset-link-title">
+      <div class="auth-modal-box">
+        <button type="button" class="modal-close-x" onclick="closeAuthModals()" aria-label="Close modal">&times;</button>
+        <div class="modal-icon-badge modal-icon-cyan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <h3 id="reset-link-title">Choose a New Password</h3>
+        <p>Your one-time reset link is valid for a limited time. Choose a strong password (minimum 10 characters).</p>
+        <form id="form-modal-reset">
+          <input type="password" id="modal-reset-password-value" class="modal-input" placeholder="New password (minimum 10 characters)" minlength="10" required>
+          <input type="password" id="modal-reset-confirm-value" class="modal-input" placeholder="Confirm new password" minlength="10" required>
+          <div class="modal-actions">
+            <button type="button" class="btn-modal-cancel" onclick="closeAuthModals()">Cancel</button>
+            <button type="submit" id="btn-link-reset-submit" class="btn-modal-submit">Update Password</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: CONTACT ADMINISTRATOR -->
+    <div id="modal-contact-admin" class="auth-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="contact-admin-title">
+      <div class="auth-modal-box">
+        <button type="button" class="modal-close-x" onclick="closeAuthModals()" aria-label="Close modal">&times;</button>
+        <div class="modal-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <h3 id="contact-admin-title">Contact Administrator</h3>
+        <p>SentinelGuard access is provisioned by your security administrator. Direct admin panel routes are disabled and blocked for security.</p>
+        <div class="contact-info-box">
+          <div><span>Security Desk:</span> <strong>security@sentinelguard.local</strong></div>
+          <div><span>Access Policy:</span> <strong>Standard Analyst Role Only</strong></div>
+          <div><span>Admin Routes:</span> <strong class="text-danger-soft">Blocked (HTTP 403)</strong></div>
+        </div>
+        <div class="modal-actions modal-actions-split">
+          <button type="button" id="btn-open-register-from-contact" class="modal-inline-link">Create analyst account</button>
+          <button type="button" class="btn-modal-submit" onclick="closeAuthModals()">Got It</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: CREATE NEW ACCOUNT -->
+    <div id="modal-register" class="auth-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="register-modal-title">
+      <div class="auth-modal-box">
+        <button type="button" class="modal-close-x" onclick="closeAuthModals()" aria-label="Close modal">&times;</button>
+        <h3 id="register-modal-title">Create New Account</h3>
+        <p>Enter your email and a secure password (minimum 10 characters).</p>
+        <form id="form-modal-register">
+          <input type="email" id="modal-reg-email" class="modal-input" placeholder="Work / Bank Email" required>
+          <input type="password" id="modal-reg-password" class="modal-input" placeholder="Password (min 10 characters)" minlength="10" required>
+          <input type="password" id="modal-reg-confirm" class="modal-input" placeholder="Confirm Password" minlength="10" required>
+          <div class="modal-actions">
+            <button type="button" class="btn-modal-cancel" onclick="closeAuthModals()">Cancel</button>
+            <button type="submit" id="btn-reg-submit" class="btn-modal-submit">Register Account</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- ========================================================================
+       2. DASHBOARD VIEW (MATCHING IMAGE 1)
+       ======================================================================== -->
+  <div id="dashboard-screen" class="view-screen">
+    <!-- Left Navigation Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <svg class="sidebar-logo-shield" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L3 7V12C3 17.52 6.84 22.74 12 24C17.16 22.74 21 17.52 21 12V7L12 2Z" fill="#031f42" stroke="#04b9ff" stroke-width="1.8"/>
+            <rect x="9.5" y="11" width="5" height="5" rx="1.2" stroke="#04b9ff" stroke-width="1.8" fill="#0875ed"/>
+            <path d="M10.5 11V9.5C10.5 8.67 11.17 8 12 8C12.83 8 13.5 8.67 13.5 9.5V11" stroke="#04b9ff" stroke-width="1.8"/>
+          </svg>
+          <h2>SentinelGuard</h2>
+          <p>Real-Time Banking Fraud Intelligence</p>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" data-nav="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="#" class="nav-item" data-nav="predict">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            <span>Make Prediction</span>
+          </a>
+
+          <a href="#" class="nav-item" data-nav="shap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+            <span>Explainability (SHAP)</span>
+          </a>
+
+          <a href="#" class="nav-item" data-nav="performance">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+              <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+            </svg>
+            <span>Model Performance</span>
+          </a>
+
+          <a href="#" class="nav-item" data-nav="history">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <ellipse cx="12" cy="5" rx="9" ry="3"/>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+              <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+            </svg>
+            <span>Transaction History</span>
+          </a>
+
+          <a href="#" class="nav-item" data-nav="analyst">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/>
+            </svg>
+            <span>Analyst Center</span>
+          </a>
+
+          <a href="#" class="nav-item" data-nav="about">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <span>About</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="system-status-box">
+          <svg class="status-shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+          <div class="status-info">
+            <span class="status-label">System Status</span>
+            <div class="status-state">
+              <span class="status-dot"></span>
+              <span>Online</span>
+            </div>
+            <span id="status-live-clock" class="status-timestamp">Last Updated: Nov 14, 2026 • 13:22:15</span>
+          </div>
+        </div>
+
+        <div class="user-profile-bar">
+          <span id="user-display-email" class="user-email-text">Analyst</span>
+          <button id="btn-signout" class="btn-signout">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Stage -->
+    <main class="dashboard-main">
+      
+      <!-- ====================================================================
+           TAB 1: EXECUTIVE DASHBOARD (IMAGE 1 LAYOUT)
+           ==================================================================== -->
+      <section id="tab-content-dashboard" class="view-tab-content active">
+        <!-- Top Tech Hero Banner -->
+        <div class="hero-banner">
+          <div class="hero-banner-content">
+            <h1>Sentinel<span>Guard</span></h1>
+            <div class="banner-subtitle">Real-Time Banking Fraud Intelligence &amp; Explainable Risk Scoring Platform</div>
+            <div class="banner-tagline">Detect • Explain • Prevent</div>
+          </div>
+          <div class="hero-banner-graphic">
+            <svg width="160" height="130" viewBox="0 0 120 100" fill="none">
+              <path d="M60 5L15 25V55C15 80 60 95 60 95C60 95 105 80 105 55V25L60 5Z" stroke="#04b9ff" stroke-width="2.5" fill="rgba(8,117,237,0.2)"/>
+              <rect x="47" y="45" width="26" height="22" rx="4" stroke="#04b9ff" stroke-width="2.5" fill="#031f42"/>
+              <path d="M52 45V36C52 31.58 55.58 28 60 28C64.42 28 68 31.58 68 36V45" stroke="#04b9ff" stroke-width="2.5"/>
+              <circle cx="60" cy="55" r="2.5" fill="#04b9ff"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 4 KPI Metrics Row -->
+        <div class="metrics-row">
+          <!-- Metric 1: Total Transactions -->
+          <div class="metric-card">
+            <div class="metric-icon-circle metric-icon-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/>
+              </svg>
+            </div>
+            <div class="metric-details">
+              <div id="kpi-total-tx" class="metric-number">0</div>
+              <div class="metric-title">Total Transactions</div>
+            </div>
+          </div>
+
+          <!-- Metric 2: Fraudulent Transactions -->
+          <div class="metric-card">
+            <div class="metric-icon-circle metric-icon-red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <div class="metric-details">
+              <div id="kpi-fraud-tx" class="metric-number">0</div>
+              <div class="metric-title">Fraudulent Transactions</div>
+            </div>
+          </div>
+
+          <!-- Metric 3: Legitimate Transactions -->
+          <div class="metric-card">
+            <div class="metric-icon-circle metric-icon-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </div>
+            <div class="metric-details">
+              <div id="kpi-legit-tx" class="metric-number">0%</div>
+              <div class="metric-title">Legitimate Transactions</div>
+            </div>
+          </div>
+
+          <!-- Metric 4: Target Latency -->
+          <div class="metric-card">
+            <div class="metric-icon-circle metric-icon-purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="metric-details">
+              <div id="kpi-latency" class="metric-number">&lt; 100ms</div>
+              <div class="metric-title">Target Latency</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Content Cards Grid (2 Rows x 3 Columns) -->
+        <div class="dashboard-grid">
+          
+          <!-- Card 1: Transaction Distribution -->
+          <div class="dashboard-card">
+            <div class="card-title-bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+              <span>Transaction Distribution</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-container-donut">
+                <canvas id="chart-distribution"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Model Performance -->
+          <div class="dashboard-card">
+            <div class="card-title-bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                <polyline points="16 7 22 7 22 13"/>
+              </svg>
+              <span>Model Performance</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-container-bar">
+                <canvas id="chart-performance"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Make a Prediction (Live Inline Form) -->
+          <div class="dashboard-card">
+            <div class="card-title-bar card-title-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <span>Make a Prediction</span>
+            </div>
+            <div class="card-body">
+              <form id="dash-prediction-form" class="dash-form-wrapper">
+                <div class="prediction-form-grid">
+                  <div class="form-field">
+                    <label>Amount (USD)</label>
+                    <input type="number" id="dash-pred-amount" class="dashboard-input" value="1250.50" step="0.01" required>
+                  </div>
+
+                  <div class="form-field">
+                    <label>Transaction Hour</label>
+                    <select id="dash-pred-hour" class="dashboard-input">
+                      <option value="0">00:00 (Midnight)</option>
+                      <option value="6">06:00 (Early Morning)</option>
+                      <option value="12">12:00 (Noon)</option>
+                      <option value="14" selected>14:00 (2 PM)</option>
+                      <option value="20">20:00 (Evening)</option>
+                      <option value="23">23:00 (Late Night)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-field">
+                    <label>Merchant Category</label>
+                    <select id="dash-pred-merchant" class="dashboard-input">
+                      <option value="Online Shopping" selected>Online Shopping</option>
+                      <option value="Grocery">Grocery</option>
+                      <option value="Electronics">Electronics</option>
+                      <option value="Food">Food</option>
+                      <option value="Travel">Travel</option>
+                    </select>
+                  </div>
+
+                  <div class="form-field">
+                    <label>Foreign Transaction</label>
+                    <select id="dash-pred-foreign" class="dashboard-input">
+                      <option value="0" selected>No</option>
+                      <option value="1">Yes</option>
+                    </select>
+                  </div>
+
+                  <div class="form-field">
+                    <label>Location Mismatch</label>
+                    <select id="dash-pred-mismatch" class="dashboard-input">
+                      <option value="0" selected>No</option>
+                      <option value="1">Yes</option>
+                    </select>
+                  </div>
+
+                  <div class="form-field">
+                    <label>Device Trust Score</label>
+                    <select id="dash-pred-device" class="dashboard-input">
+                      <option value="0.95" selected>0.95 (High Trust)</option>
+                      <option value="0.75">0.75 (Moderate)</option>
+                      <option value="0.45">0.45 (Low Trust)</option>
+                      <option value="0.10">0.10 (Untrusted / VPN)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-field">
+                    <label>Velocity (Last 24h)</label>
+                    <input type="number" id="dash-pred-velocity" class="dashboard-input" value="3" min="0" max="1000">
+                  </div>
+
+                  <div class="form-field" style="grid-column: span 2;">
+                    <label>Cardholder Age</label>
+                    <input type="number" id="dash-pred-age" class="dashboard-input" value="28" min="18" max="120">
+                  </div>
+
+                  <button type="submit" class="btn-predict" style="grid-column: span 3;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <circle cx="11" cy="11" r="8"/>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <span>Predict Fraud</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Card 4: Prediction Result (With SHAP Top Factors) -->
+          <div class="dashboard-card">
+            <div class="card-title-bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+                <path d="M9 18h6"/>
+                <path d="M10 22h4"/>
+              </svg>
+              <span>Prediction Result</span>
+            </div>
+            <div class="card-body" id="prediction-result-card">
+              <!-- Initial Reference State matching Screenshot -->
+              <div class="prediction-result-banner banner-fraud">
+                <div class="banner-icon">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                </div>
+                <div class="banner-text">
+                  <h3>Awaiting transaction analysis</h3>
+                  <p>Submit a transaction to see its risk score.</p>
+                </div>
+              </div>
+
+              <div class="top-factors-heading">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>Top Factors (SHAP Analysis):</span>
+              </div>
+
+              <ul class="factors-list">
+                <li class="factor-item">
+                  <div class="factor-name">
+                    <span class="factor-dot" style="background:#ef4444"></span>
+                    <span>High transaction amount ($1,250.50)</span>
+                  </div>
+                  <span class="factor-badge badge-risk-up">▲ Increases risk</span>
+                </li>
+                <li class="factor-item">
+                  <div class="factor-name">
+                    <span class="factor-dot" style="background:#ef4444"></span>
+                    <span>Foreign transaction flag</span>
+                  </div>
+                  <span class="factor-badge badge-risk-up">▲ Increases risk</span>
+                </li>
+                <li class="factor-item">
+                  <div class="factor-name">
+                    <span class="factor-dot" style="background:#ef4444"></span>
+                    <span>Location mismatch detected</span>
+                  </div>
+                  <span class="factor-badge badge-risk-up">▲ Increases risk</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Card 5: Fraud Trends Over Time -->
+          <div class="dashboard-card">
+            <div class="card-title-bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+              <span>Fraud Trends Over Time</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-container-line">
+                <canvas id="chart-trends"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6: Key Features -->
+          <div class="dashboard-card">
+            <div class="card-title-bar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span>Key Features</span>
+            </div>
+            <div class="card-body">
+              <div class="features-card-content">
+                <ul class="features-checklist">
+                  <li class="feature-check-item">
+                    <svg class="feature-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Real-Time Fraud Detection</span>
+                  </li>
+                  <li class="feature-check-item">
+                    <svg class="feature-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>SHAP Explainability</span>
+                  </li>
+                  <li class="feature-check-item">
+                    <svg class="feature-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Handling Imbalanced Data</span>
+                  </li>
+                  <li class="feature-check-item">
+                    <svg class="feature-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>FastAPI Backend</span>
+                  </li>
+                  <li class="feature-check-item">
+                    <svg class="feature-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>Beautiful Custom Web Dashboard</span>
+                  </li>
+                  <li class="feature-check-item">
+                    <svg class="feature-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>AWS Ready Deployment</span>
+                  </li>
+                </ul>
+
+                <img src="assets/shield-feature.png" alt="SentinelGuard Shield" class="features-shield-image">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 2: FULL PREDICTION LAB
+           ==================================================================== -->
+      <section id="tab-content-predict" class="view-tab-content">
+        <div class="page-header">
+          <h2>⚡ Real-Time Transaction Risk Scoring Lab</h2>
+          <p>Score simulated banking transactions against the trained XGBoost model and inspect sub-millisecond decision trees.</p>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-bottom:20px;">
+          <button type="button" class="btn-preset" data-preset="high-risk" style="padding:8px 16px;border-radius:6px;border:1px solid #ef4444;background:#fee2e2;color:#b91c1c;font-weight:600;cursor:pointer;">Preset: Suspicious High-Risk</button>
+          <button type="button" class="btn-preset" data-preset="normal-grocery" style="padding:8px 16px;border-radius:6px;border:1px solid #10b981;background:#dcfce7;color:#15803d;font-weight:600;cursor:pointer;">Preset: Everyday Grocery</button>
+          <button type="button" class="btn-preset" data-preset="travel-surge" style="padding:8px 16px;border-radius:6px;border:1px solid #0875ed;background:#e0f2fe;color:#0369a1;font-weight:600;cursor:pointer;">Preset: Foreign Travel Surge</button>
+        </div>
+
+        <div class="dashboard-card" style="margin-bottom:24px;">
+          <div class="card-title-bar">
+            <span>Transaction Parameters</span>
+          </div>
+          <div class="card-body">
+            <form id="lab-prediction-form">
+              <div class="prediction-form-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="form-field">
+                  <label>Amount (USD)</label>
+                  <input type="number" id="lab-pred-amount" class="dashboard-input" value="1250.50" step="0.01">
+                </div>
+                <div class="form-field">
+                  <label>Transaction Hour (0-23)</label>
+                  <input type="number" id="lab-pred-hour" class="dashboard-input" value="14" min="0" max="23">
+                </div>
+                <div class="form-field">
+                  <label>Merchant Category</label>
+                  <select id="lab-pred-merchant" class="dashboard-input">
+                    <option value="Online Shopping">Online Shopping</option>
+                    <option value="Grocery">Grocery</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label>Foreign Transaction</label>
+                  <select id="lab-pred-foreign" class="dashboard-input">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label>Location Mismatch</label>
+                  <select id="lab-pred-mismatch" class="dashboard-input">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label>Device Trust Score (0.00 - 1.00)</label>
+                  <input type="number" id="lab-pred-device" class="dashboard-input" value="0.95" step="0.05" min="0" max="1">
+                </div>
+                <div class="form-field">
+                  <label>Velocity (Last 24h)</label>
+                  <input type="number" id="lab-pred-velocity" class="dashboard-input" value="3" min="0">
+                </div>
+                <div class="form-field">
+                  <label>Cardholder Age</label>
+                  <input type="number" id="lab-pred-age" class="dashboard-input" value="28" min="18">
+                </div>
+                <button type="submit" class="btn-predict" style="grid-column:span 4;">
+                  <span>Run Real-Time Inference</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="card-title-bar">
+            <span>Inference Diagnostics &amp; SHAP Breakdown</span>
+          </div>
+          <div class="card-body" id="lab-shap-details">
+            <p style="color:#64748b;font-size:13px;">Submit the form above or pick a preset to view live XGBoost inference and SHAP attribution metrics.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 3: EXPLAINABILITY (SHAP)
+           ==================================================================== -->
+      <section id="tab-content-shap" class="view-tab-content">
+        <div class="page-header">
+          <h2>📊 Explainable AI — SHAP (SHapley Additive exPlanations)</h2>
+          <p>SentinelGuard provides mathematically rigorous local feature attributions for every prediction, ensuring compliance with banking regulatory requirements.</p>
+        </div>
+
+        <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="dashboard-card">
+            <div class="card-title-bar">
+              <span>Global Feature Importance Ranking</span>
+            </div>
+            <div class="card-body">
+              <ul class="factors-list" style="gap:14px;">
+                <li class="factor-item">
+                  <div class="factor-name"><b>1. Transaction Amount</b></div>
+                  <span class="factor-badge badge-risk-up">Weight: 0.384</span>
+                </li>
+                <li class="factor-item">
+                  <div class="factor-name"><b>2. Velocity in Last 24 Hours</b></div>
+                  <span class="factor-badge badge-risk-up">Weight: 0.241</span>
+                </li>
+                <li class="factor-item">
+                  <div class="factor-name"><b>3. Foreign Transaction Flag</b></div>
+                  <span class="factor-badge badge-risk-up">Weight: 0.162</span>
+                </li>
+                <li class="factor-item">
+                  <div class="factor-name"><b>4. Device Trust Score</b></div>
+                  <span class="factor-badge badge-risk-down">Weight: 0.119</span>
+                </li>
+                <li class="factor-item">
+                  <div class="factor-name"><b>5. Location Mismatch</b></div>
+                  <span class="factor-badge badge-risk-up">Weight: 0.094</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="card-title-bar">
+              <span>Why Explainability Matters</span>
+            </div>
+            <div class="card-body" style="font-size:14px;color:#334155;line-height:1.7;">
+              <p>Under regulations like <b>PSD2</b>, <b>FCRA</b>, and <b>GDPR Article 22</b>, automated fraud prevention decisions that decline or challenge legitimate cardholders must offer explainable reason codes.</p>
+              <br>
+              <p>SentinelGuard computes TreeSHAP feature attributions on every single inference, decomposing the model's raw log-odds into exact positive and negative contribution deltas.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 4: MODEL PERFORMANCE
+           ==================================================================== -->
+      <section id="tab-content-performance" class="view-tab-content">
+        <div class="page-header">
+          <h2>📈 Model Evaluation &amp; Threshold Optimization</h2>
+          <p>Trained XGBoost classifier benchmarked on the held-out test split under cost-sensitive threshold tuning.</p>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-card">
+            <div class="metric-details">
+              <div id="kpi-model-accuracy" class="metric-number" style="color:#0084ff">—</div>
+              <div class="metric-title">Accuracy</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-details">
+              <div id="kpi-model-precision" class="metric-number" style="color:#00c853">—</div>
+              <div class="metric-title">Precision</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-details">
+              <div id="kpi-model-recall" class="metric-number" style="color:#ff9100">—</div>
+              <div class="metric-title">Recall</div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-details">
+              <div id="kpi-model-f1" class="metric-number" style="color:#9c27b0">—</div>
+              <div class="metric-title">F1-Score</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-card" style="margin-top:20px;">
+          <div class="card-title-bar">
+            <span>Model Hyperparameters &amp; Threshold Strategy</span>
+          </div>
+          <div class="card-body" style="font-size:13px;line-height:1.8;">
+            <p><b>Model Architecture:</b> XGBoost Classifier (Stratified Split with scale_pos_weight)</p>
+            <p><b>Optimized Decision Threshold:</b> <span id="kpi-model-threshold">—</span> (selected on validation data with false-negative cost weighted above false-positive cost)</p>
+            <p><b>Selected Hyperparameters:</b> <span id="kpi-model-params">Train the model to populate this field.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 5: TRANSACTION HISTORY
+           ==================================================================== -->
+      <section id="tab-content-history" class="view-tab-content">
+        <div class="page-header">
+          <h2>🗄️ Real-Time Audit Log &amp; Transaction History</h2>
+          <p>Live database records of scored transactions with decisions, risk scores, and latency metrics.</p>
+        </div>
+
+        <div class="data-table-card">
+          <div class="table-toolbar">
+            <input type="text" placeholder="Search transactions..." class="table-search-input" id="history-search">
+            <div class="table-filter-group">
+              <button type="button" class="btn-predict" style="height:36px;padding:0 16px;margin:0;" onclick="loadBackendData()">
+                Refresh Table
+              </button>
+            </div>
+          </div>
+
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Tx ID</th>
+                <th>Timestamp</th>
+                <th>Amount</th>
+                <th>Merchant</th>
+                <th>Risk Score</th>
+                <th>Decision</th>
+                <th>Inference Latency</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body">
+              <!-- Rendered dynamically by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 6: ABOUT
+           ==================================================================== -->
+
+      <section id="tab-content-analyst" class="view-tab-content">
+        <div class="page-header">
+          <h2>🧠 Advanced Fraud Analyst Center</h2>
+          <p>Unsupervised anomaly scoring, specialist triage agents, graph analysis, drift checks and analyst alerts.</p>
+        </div>
+        <div class="advanced-status-grid">
+          <div class="advanced-status-card"><span>Isolation Forest</span><strong id="adv-status-if">Checking…</strong></div>
+          <div class="advanced-status-card"><span>Autoencoder</span><strong id="adv-status-ae">Checking…</strong></div>
+          <div class="advanced-status-card"><span>Graph GNN</span><strong id="adv-status-gnn">Checking…</strong></div>
+          <div class="advanced-status-card"><span>Evidently AI</span><strong id="adv-status-drift">Checking…</strong></div>
+          <div class="advanced-status-card"><span>River Online Learning</span><strong id="adv-status-river">Checking…</strong></div>
+          <div class="advanced-status-card"><span>AWS Bedrock VLM</span><strong id="adv-status-vlm">Checking…</strong></div>
+        </div>
+
+        <div class="advanced-grid">
+          <div class="dashboard-card advanced-card">
+            <div class="card-title-bar"><span>Specialist Fraud Agents &amp; Anomaly Scan</span></div>
+            <div class="card-body">
+              <label class="advanced-label" for="advanced-tx-json">Transaction JSON</label>
+              <textarea id="advanced-tx-json" class="advanced-textarea" spellcheck="false">{"amount":1250.5,"transaction_hour":14,"merchant_category":"Online Shopping","foreign_transaction":1,"location_mismatch":1,"device_trust_score":25,"velocity_last_24h":8,"cardholder_age":28}</textarea>
+              <div class="advanced-button-row">
+                <button id="btn-agent-analysis" class="btn-advanced">Run Specialist Agents</button>
+                <button id="btn-anomaly-analysis" class="btn-advanced btn-advanced-secondary">Run Anomaly Scan</button>
+              </div>
+              <pre id="advanced-agent-output" class="advanced-output">Results will appear here.</pre>
+            </div>
+          </div>
+
+          <div class="dashboard-card advanced-card">
+            <div class="card-title-bar"><span>Fraud Ring Graph Analysis</span></div>
+            <div class="card-body">
+              <p class="advanced-help">Provide account/device nodes and observed links. GNN probabilities require a trained PyTorch Geometric model and labelled graph data.</p>
+              <textarea id="advanced-graph-json" class="advanced-textarea">{"nodes":[{"id":"acct-1","features":[0.8,0.2,4]},{"id":"acct-2","features":[0.7,0.3,5]},{"id":"device-1","features":[0.9,0.1,3]}],"edges":[["acct-1","device-1"],["acct-2","device-1"]]}</textarea>
+              <button id="btn-graph-analysis" class="btn-advanced">Analyze Relationship Graph</button>
+              <pre id="advanced-graph-output" class="advanced-output">Graph results will appear here.</pre>
+            </div>
+          </div>
+
+          <div class="dashboard-card advanced-card">
+            <div class="card-title-bar"><span>Real-Time Drift Monitoring</span></div>
+            <div class="card-body">
+              <p class="advanced-help">Compare reference transactions with a recent production sample. Evidently must be installed for a formal report.</p>
+              <textarea id="advanced-drift-json" class="advanced-textarea">{"reference_rows":[{"amount":80,"transaction_hour":12,"device_trust_score":90},{"amount":120,"transaction_hour":14,"device_trust_score":85}],"current_rows":[{"amount":4200,"transaction_hour":2,"device_trust_score":20},{"amount":3800,"transaction_hour":3,"device_trust_score":15}]}</textarea>
+              <button id="btn-drift-check" class="btn-advanced">Run Drift Check</button>
+              <pre id="advanced-drift-output" class="advanced-output">Drift report will appear here.</pre>
+            </div>
+          </div>
+
+          <div class="dashboard-card advanced-card">
+            <div class="card-title-bar"><span>Federated Model Aggregation</span></div>
+            <div class="card-body">
+              <p class="advanced-help">Only client model weights and sample counts are submitted. Raw customer transactions must remain at each institution.</p>
+              <textarea id="advanced-fed-json" class="advanced-textarea">{"clients":[{"weights":[0.12,0.42,-0.18],"sample_count":1200},{"weights":[0.10,0.39,-0.15],"sample_count":850}]}</textarea>
+              <button id="btn-fedavg" class="btn-advanced">Aggregate Institution Updates</button>
+              <pre id="advanced-fed-output" class="advanced-output">Federated aggregation results will appear here.</pre>
+            </div>
+          </div>
+
+          <div class="dashboard-card advanced-card">
+            <div class="card-title-bar"><span>Online Learning Feedback (River)</span></div>
+            <div class="card-body">
+              <p class="advanced-help">Online model learning is only performed after a human analyst confirms the outcome label.</p>
+              <textarea id="advanced-online-json" class="advanced-textarea">{"amount":1250.5,"transaction_hour":14,"merchant_category":"Online Shopping","foreign_transaction":1,"location_mismatch":1,"device_trust_score":25,"velocity_last_24h":8,"cardholder_age":28}</textarea>
+              <div class="advanced-button-row">
+                <button id="btn-online-predict" class="btn-advanced btn-advanced-secondary">Online Predict</button>
+                <select id="advanced-online-label" class="advanced-select"><option value="1">Confirmed fraud</option><option value="0">Confirmed legitimate</option></select>
+                <button id="btn-online-learn" class="btn-advanced">Learn from Feedback</button>
+              </div>
+              <pre id="advanced-online-output" class="advanced-output">Online learning results will appear here.</pre>
+            </div>
+          </div>
+
+          <div class="dashboard-card advanced-card">
+            <div class="card-title-bar"><span>Cheque Image Review — AWS Bedrock VLM</span></div>
+            <div class="card-body">
+              <p class="advanced-help">Upload a cheque image for visual triage. The VLM cannot authenticate a cheque or replace bank verification.</p>
+              <input id="advanced-cheque-file" type="file" accept="image/png,image/jpeg,image/webp" class="advanced-file">
+              <button id="btn-cheque-analysis" class="btn-advanced">Analyze Cheque Image</button>
+              <pre id="advanced-cheque-output" class="advanced-output">Cheque review results will appear here.</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-card advanced-card" style="margin-top:20px;">
+          <div class="card-title-bar">
+            <span>Analyst Alerts</span>
+            <button id="btn-refresh-alerts" class="btn-advanced btn-advanced-secondary">Refresh Alerts</button>
+          </div>
+          <div class="card-body">
+            <div id="advanced-alert-list" class="advanced-alert-list">No alerts loaded.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-content-about" class="view-tab-content">
+        <div class="page-header">
+          <h2>ℹ️ SentinelGuard — Architecture &amp; Compliance</h2>
+          <p>Modular Banking Fraud Intelligence Platform overview.</p>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="card-title-bar">
+            <span>System Capabilities</span>
+          </div>
+          <div class="card-body" style="font-size:14px;color:#334155;line-height:1.8;">
+            <p><b>SentinelGuard</b> delivers ultra-low-latency fraud scoring with explainable insights, built specifically for real-time banking pipelines.</p>
+            <br>
+            <ul style="padding-left:20px;">
+              <li><b>Frontend:</b> Pure modern HTML5, CSS3 with responsive cyber glassmorphism design tokens, Chart.js visualizations, and asynchronous REST fetch pipeline.</li>
+              <li><b>FastAPI Backend:</b> Asynchronous REST API providing <code>/predict</code>, <code>/metrics</code>, <code>/history</code>, and JWT authentication endpoints.</li>
+              <li><b>ML Pipeline:</b> Imbalance-aware XGBoost classifier trained on the supplied labelled transaction dataset, tuned using Optuna and cost-sensitive threshold optimization.</li>
+              <li><b>Explainability:</b> TreeSHAP attributions per transaction returning exact risk drivers.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Application Logic with cache-busting -->
+  <script src="js/app.js?v=6"></script>
+</body>
+</html>

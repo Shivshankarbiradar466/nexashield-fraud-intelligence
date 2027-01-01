@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+data/*.db
+data/.secret_key
+models/*.joblib
+models/*.pt
+models/metrics.json
+.aws-sam/
+.pytest_cache/
+models/*.pkl
+models/backup/

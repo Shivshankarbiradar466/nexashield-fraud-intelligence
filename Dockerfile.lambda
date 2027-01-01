@@ -1,0 +1,6 @@
+FROM public.ecr.aws/lambda/python:3.11
+COPY requirements-lambda.txt ${LAMBDA_TASK_ROOT}/requirements.txt
+RUN pip install --no-cache-dir -r ${LAMBDA_TASK_ROOT}/requirements.txt
+COPY backend ${LAMBDA_TASK_ROOT}/backend
+COPY models ${LAMBDA_TASK_ROOT}/models
+CMD ["backend.lambda_handler.handler"]
